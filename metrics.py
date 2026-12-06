@@ -44,7 +44,11 @@ def write_report(examples, runs, names, output):
     hard = [row for row in examples if row["difficulty"] == "hard"]
     standard = [row for row in examples if row["difficulty"] == "standard"]
     total = len(examples)
-    backend = "Hugging Face Inference Providers" if output.name == "hf" else "локально, llama.cpp"
+    backend = {
+        "hf": "Hugging Face Inference Providers",
+        "spaces": "Hugging Face Spaces",
+        "local": "локально, llama.cpp",
+    }[output.name]
     lines = [
         "# Сравнение моделей",
         "",
@@ -80,6 +84,30 @@ def write_report(examples, runs, names, output):
         lines.append("")
 
     lines.extend([
+        "## Четыре исхода классификации",
+        "",
+        "Положительный класс — военный самолёт. TP и TN — верно распознанные военные и гражданские борта. "
+        "FP — гражданский борт назван военным (ошибка I рода). "
+        "FN — военный борт назван гражданским (ошибка II рода). "
+        "Ответы вне формата считаются отдельно. При вычислении Recall и F1 они идут в пропуски истинного класса. "
+        "[Материалы курса, первая часть, страницы 56–58](https://online-edu.mirea.ru/mod/resource/view.php?id=542815)",
+        "",
+        "| Модель | TP | TN | FP | FN | Вне формата |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
+    ])
+    for key, metrics in statistics.items():
+        counts = metrics["counts"]
+        values = [
+            counts["military", "military"],
+            counts["civilian", "civilian"],
+            counts["civilian", "military"],
+            counts["military", "civilian"],
+            metrics["invalid"],
+        ]
+        lines.append("| " + " | ".join([names[key], *map(str, values)]) + " |")
+
+    lines.extend([
+        "",
         "## Ошибки моделей",
         "",
         "| № | Самолёт | Сложность | Эталон | " + " | ".join(names[key] for key in runs) + " |",
