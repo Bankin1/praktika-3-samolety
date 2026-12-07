@@ -18,9 +18,9 @@
 ## Режимы эксперимента
 
 - [Локальный отчёт и ошибки](local/summary.md). Qwen и SmolVLM запускались через llama.cpp с квантованными весами GGUF. Исходные ответы — [Qwen](local/qwen.jsonl) и [SmolVLM](local/smol.jsonl).
-- [Облачный отчёт и ошибки](spaces/summary.md). Те же семейства моделей запускались через публичные CPU Spaces Hugging Face без платных кредитов. Исходные ответы — [Qwen](spaces/qwen.jsonl) и [SmolVLM](spaces/smol.jsonl). [Пространство Qwen](https://huggingface.co/spaces/Slait/Caption_Qwen-vl) · [Пространство SmolVLM](https://huggingface.co/spaces/aliroohan179/image)
+- [Облачный отчёт и ошибки](spaces/summary.md). Те же семейства моделей запускались через публичные CPU Spaces Hugging Face без платных кредитов. Для Qwen использовали `Slait/Caption_Qwen-vl`, для SmolVLM — `aliroohan179/image`. Исходные ответы — [Qwen](spaces/qwen.jsonl) и [SmolVLM](spaces/smol.jsonl).
 
-Облачные результаты получены через API приложений Hugging Face Spaces. У отдельного сервиса Hugging Face Inference Providers действуют собственные правила оплаты. [API Spaces](https://huggingface.co/docs/hub/spaces-api-endpoints) · [Тарифы Inference Providers](https://huggingface.co/docs/inference-providers/pricing)
+Облачные результаты получены через API приложений Hugging Face Spaces. У отдельного сервиса Hugging Face Inference Providers действуют собственные правила оплаты.
 
 В CPU Space для Qwen использовались веса FP32, температура 0,1, `top_k=1` и предел 32 токена. Сервер преобразовывал входной снимок в JPEG перед передачей модели. В CPU Space для SmolVLM использовались веса BF16, настройки генерации по умолчанию и предел сервера 500 токенов. В локальном прогоне предел был 16 токенов. Различия в результатах отражают выбранные реализации моделей и настройки эксперимента. Время облачного запроса включает передачу по сети и ожидание на сервере.
 
